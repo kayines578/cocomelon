@@ -1,0 +1,152 @@
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#020617;
+color:white;
+}
+
+/* layout */
+
+.container{
+display:flex;
+min-height:100vh;
+}
+
+/* kiri */
+
+.left{
+width:35%;
+padding:40px;
+background:rgba(0,0,0,0.4);
+}
+
+/* kanan */
+
+.right{
+flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:40px;
+text-align:center;
+}
+
+/* title */
+
+.title{
+font-family:'Great Vibes';
+font-size:48px;
+color:#ff4d6d;
+}
+
+/* button */
+
+button{
+padding:12px 20px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* message */
+
+.message{
+margin-top:15px;
+opacity:0;
+transition:1s;
+}
+
+.message.show{
+opacity:1;
+}
+
+/* love meter */
+
+.meterTitle{
+margin-top:25px;
+}
+
+.meter{
+height:12px;
+background:#111;
+border-radius:10px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff4d6d,#ff8fab);
+}
+
+/* cards */
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:18px;
+border-radius:10px;
+margin-top:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateX(10px);
+background:rgba(255,255,255,0.1);
+}
+
+.card:active{
+transform:scale(0.95);
+}
+
+/* photo */
+
+.photo{
+width:220px;
+border-radius:15px;
+box-shadow:0 0 25px #ff4d6d;
+margin-bottom:20px;
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.photo.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.left{
+width:100%;
+}
+
+.title{
+font-size:38px;
+text-align:center;
+}
+
+.photo{
+width:180px;
+}
+
+button{
+width:100%;
+}
+
+}

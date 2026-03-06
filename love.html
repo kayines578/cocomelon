@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<title>Naufal ❤️ Aira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* BODY */
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#020617;
+color:white;
+overflow:hidden;
+}
+
+/* STAR BACKGROUND */
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.7;
+animation:blink 2s infinite;
+}
+
+@keyframes blink{
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+}
+
+/* LAYOUT */
+
+.container{
+display:flex;
+height:100vh;
+}
+
+/* LEFT PANEL */
+
+.left{
+width:35%;
+padding:40px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+}
+
+/* RIGHT PANEL */
+
+.right{
+flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:40px;
+}
+
+/* TITLE */
+
+.title{
+font-family:'Great Vibes';
+font-size:52px;
+margin-bottom:10px;
+color:#ff4d6d;
+}
+
+/* BUTTON */
+
+button{
+padding:12px 25px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* LOVE METER */
+
+.meterTitle{
+margin-top:25px;
+font-size:14px;
+opacity:0.8;
+}
+
+.meter{
+margin-top:8px;
+height:12px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff4d6d,#ff758f);
+transition:0.3s;
+}
+
+/* MESSAGE */
+
+.message{
+margin-top:20px;
+opacity:0;
+transition:1s;
+line-height:1.6;
+}
+
+.message.show{
+opacity:1;
+}
+
+/* STORY CARD */
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:18px;
+border-radius:12px;
+margin-top:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateX(10px);
+background:rgba(255,255,255,0.12);
+}
+
+.card:active{
+transform:scale(0.95);
+}
+
+/* PHOTO */
+
+.photo{
+width:220px;
+border-radius:15px;
+box-shadow:0 0 30px #ff4d6d;
+margin-bottom:20px;
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.photo.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* STORY TEXT */
+
+.storyTitle{
+font-size:28px;
+margin-bottom:10px;
+text-align:center;
+}
+
+.storyText{
+max-width:500px;
+text-align:center;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT -->
+
+<div class="left">
+
+<div class="title">Naufal ❤️ Aira</div>
+
+<p>Buka pesan spesial untuk Aira 💌</p>
+
+<button onclick="openMessage()">Buka Pesan Spesial</button>
+
+<div class="message" id="message">
+sayang, mungkin aku bukan orang yang sempurna,
+tapi aku selalu berusaha membuat kamu bahagia 🤍
+</div>
+
+<div class="meterTitle">Love Meter</div>
+
+<div class="meter">
+<div class="fill" id="loveFill"></div>
+</div>
+
+<div class="card" onclick="showStory('kenal')">
+💌 Pertama Kenal
+</div>
+
+<div class="card" onclick="showStory('dekat')">
+💖 Mulai Dekat
+</div>
+
+<div class="card" onclick="showStory('hari')">
+❤️ Hari Ini
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right">
+
+<img id="photo" class="photo" src="aira.jpg">
+
+<div class="storyTitle" id="storyTitle">
+Klik cerita di kiri
+</div>
+
+<div class="storyText" id="storyText">
+Cerita kalian akan muncul di sini ✨
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* STAR BACKGROUND */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(star);
+
+}
+
+/* OPEN MESSAGE */
+
+function openMessage(){
+
+let msg=document.getElementById("message");
+msg.classList.add("show");
+
+let fill=document.getElementById("loveFill");
+
+let value=0;
+
+let interval=setInterval(()=>{
+
+value++;
+
+fill.style.width=value+"%";
+
+if(value>=100){
+clearInterval(interval);
+}
+
+},20);
+
+}
+
+/* TYPEWRITER */
+
+function typeWriter(element,text){
+
+element.innerHTML="";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+element.innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,25);
+
+}
+
+}
+
+typing();
+
+}
+
+/* STORY */
+
+function showStory(type){
+
+let title=document.getElementById("storyTitle");
+let text=document.getElementById("storyText");
+let photo=document.getElementById("photo");
+
+photo.classList.remove("show");
+
+setTimeout(()=>{
+
+if(type==="kenal"){
+
+title.innerText="Pertama Kenal";
+
+typeWriter(text,
+"aku pertama kali kenal kamu di 2024 dan langsung ngerasa nyaman banget walau kamu suka ngilang ngilangan, ya tapi ngga papa sekarang aku bersyukur banget bisa kenal kamu ❤️"
+);
+
+photo.src="kenal.jpeg";
+
+}
+
+if(type==="dekat"){
+
+title.innerText="Mulai Dekat";
+
+typeWriter(text,
+"kita ini waktu deket emang banyak banget suka ribut, tapi itu yang bikin kita makin deket, aku seneng banget bisa deket sama kamu, semoga kita bisa terus deket ya sayang 🤍"
+);
+
+photo.src="dekat.jpeg";
+
+}
+
+if(type==="hari"){
+
+title.innerText="Hari Ini";
+
+typeWriter(text,
+"sekarang kita udah deket banget, aku ngerasa kamu itu orang yang paling spesial buat aku, aku sayang banget sama kamu, semoga kita bisa terus bareng ya sayang 🤍"
+);
+
+photo.src="today.jpeg";
+
+}
+
+photo.classList.add("show");
+
+},200);
+
+}
+
+</script>
+
+</body>
+</html>
